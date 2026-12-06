@@ -1,0 +1,104 @@
+/* VOICE: warm, homely, a family recipe book from North Kerala
+   IDEA: the app's spice-market look carried to the web; every page leads to the app
+   PICTURE: each dish's own photo, large, under its name
+   COLOUR and TYPE: the app's deep brown, caramel and cream; Noto Serif titles, Noto Sans / Noto Sans Malayalam text
+   LAYOUT: full-width bands, card grids by category; recipe pages put ingredients beside the steps on wide screens */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8ee,#1a110a);--card:light-dark(#ffffff,#26190f);--soft:light-dark(#f6ead6,#2e1f13);
+  --ink:light-dark(#2b1d12,#f3e6d3);--muted:light-dark(#6e5a48,#c4ae95);--line:light-dark(#ead9bf,#3d2b1c);
+  --brown:#3e2410;--caramel:light-dark(#a07227,#d9a64a);--onbrown:#fff8ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+body.ml{font-family:"Noto Sans Malayalam","Noto Sans",system-ui,sans-serif;line-height:1.75}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+.ml h1,.ml h2,.ml h3{font-family:"Noto Sans Malayalam","Noto Serif",serif;font-weight:700;line-height:1.35}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;margin-top:1.2em}
+a{color:var(--caramel)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.narrow{max-width:760px}
+.band{padding:clamp(32px,5vw,64px) 0}
+.scroll{overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--caramel);color:#fff;
+  font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.btn.ghost{background:transparent;border-color:rgba(255,248,238,.85);color:#fff8ee}
+.btn.small{min-height:40px;padding:0 16px;font-size:15px}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--brown);color:var(--onbrown)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:21px;color:var(--onbrown);text-decoration:none;margin:0}
+.ml .brand{font-family:"Noto Sans Malayalam",serif}
+.top nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+.top nav a{color:#f3d9a4;text-decoration:none;font-size:15px}
+.top nav a:hover{color:#fff}
+.top nav .lang{font-weight:600;color:#fff}
+@media(max-width:700px){.top .btn{display:none}.top nav{gap:14px}.top .wrap{padding-block:8px}}
+
+/* home hero */
+.hero{background:var(--brown) center/cover no-repeat;color:#fff8ee;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,16,6,.88),rgba(30,16,6,.45) 60%,rgba(30,16,6,.2))}
+.hero .wrap{position:relative;padding-block:clamp(72px,12vw,150px)}
+.hero h1{max-width:13em;color:#fff8ee}
+.hero p{max-width:34em;font-size:19px;color:#f3e6d3;margin:0 0 26px}
+.cats{background:var(--soft);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:4}
+.cats .wrap{display:flex;gap:8px;padding-block:10px;white-space:nowrap}
+.cats a{flex:none;padding:8px 16px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;border:1px solid var(--line)}
+.cats a:hover{border-color:var(--caramel)}
+@media(max-width:900px){.cats{position:static}}
+
+/* cards */
+.lead{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);
+  box-shadow:0 1px 2px rgba(62,36,16,.08),0 6px 18px rgba(62,36,16,.07);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(62,36,16,.16)}
+.card img{aspect-ratio:3/2;object-fit:cover;width:100%;height:auto;background:var(--soft)}
+.cn{font-weight:600;font-size:17px;padding:12px 14px 0}
+.cs{color:var(--muted);font-size:14px;padding:2px 14px 14px}
+.cat:nth-of-type(even){background:var(--soft)}
+
+/* planner band */
+.plan{background:var(--brown);color:var(--onbrown)}
+.plan h2{color:#fff8ee}.plan p{color:#f3e6d3;max-width:34em}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.split img{max-height:520px;width:auto;margin-inline:auto;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split img{max-height:420px}}
+.story p{color:var(--muted)}
+
+/* recipe page */
+.rhero{background:var(--brown) center/cover no-repeat;color:#fff8ee;position:relative;min-height:clamp(300px,46vw,480px);display:flex;align-items:flex-end}
+.rhero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,13,5,.9),rgba(25,13,5,.25) 60%,rgba(25,13,5,.05))}
+.rhero .wrap{position:relative;width:100%;padding-block:28px}
+.rhero h1{color:#fff8ee;margin-bottom:.2em}
+.crumb{margin:0 0 8px;font-size:15px;color:#f3d9a4}.crumb a{color:#f3d9a4;text-decoration:none}.crumb a:hover{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;font-size:15px;color:#f3e6d3}
+.meta span{padding:4px 12px;border:1px solid rgba(255,248,238,.5);border-radius:999px}
+.meta a{color:#fff;align-self:center}
+.recipe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,48px)}
+.ing{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 12px;align-self:start;position:sticky;top:84px}
+.ing ul{list-style:none;padding:0;margin:0 0 14px}
+.ing li{padding:8px 0 8px 22px;border-bottom:1px dashed var(--line);position:relative}
+.ing li:last-child{border-bottom:0}
+.ing li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--caramel)}
+.ing h3{color:var(--caramel);font-size:17px}
+.prep ol{list-style:none;counter-reset:s;padding:0;margin:0 0 10px}
+.prep li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+.prep li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--brown);color:#fff8ee;
+  display:grid;place-items:center;font-weight:600;font-size:15px}
+:root[data-theme=dark] .prep li::before{background:var(--caramel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prep li::before{background:var(--caramel)}}
+.prep h3{color:var(--caramel)}
+.note{color:var(--muted);font-style:italic}
+.cta{margin-top:28px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:24px}
+.cta h2{font-size:22px}.cta p{color:var(--muted);margin:0 0 16px}
+.more{background:var(--soft)}
+@media(max-width:900px){.recipe{grid-template-columns:minmax(0,1fr)}.ing{position:static}}
+
+footer{background:var(--brown);color:#d9c3a3;padding:32px 0;font-size:15px}
+footer p{margin:4px 0}footer a{color:#f3d9a4}
